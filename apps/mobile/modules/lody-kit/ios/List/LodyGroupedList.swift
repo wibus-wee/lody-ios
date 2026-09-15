@@ -250,6 +250,12 @@ final class LodyGroupedList: LodyAppearanceView, UICollectionViewDelegate, UISea
         self?.swipeActions(at: indexPath, leading: false)
       }
       let section = NSCollectionLayoutSection.list(using: configuration, layoutEnvironment: environment)
+      let readableInset = max(
+        0,
+        (environment.container.effectiveContentSize.width - LodyReadableContent.maximumWidth) / 2
+      )
+      section.contentInsets.leading += readableInset
+      section.contentInsets.trailing += readableInset
       if outline {
         // The decoration spans the section frame including its insets; matching
         // them puts the card exactly under the rows.

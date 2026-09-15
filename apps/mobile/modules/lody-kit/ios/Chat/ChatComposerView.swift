@@ -569,10 +569,15 @@ final class ChatComposerView: UIView, UITextViewDelegate {
     queueHeight = queueView.heightAnchor.constraint(equalToConstant: 0)
     mentionHeight = mentionPanel.heightAnchor.constraint(equalToConstant: 0)
     surfaceLayout.activate()
+    let fillWidth = composer.widthAnchor.constraint(equalTo: widthAnchor)
+    fillWidth.priority = .defaultHigh
     NSLayoutConstraint.activate([
       composer.topAnchor.constraint(equalTo: topAnchor),
-      composer.leadingAnchor.constraint(equalTo: leadingAnchor),
-      composer.trailingAnchor.constraint(equalTo: trailingAnchor),
+      composer.centerXAnchor.constraint(equalTo: centerXAnchor),
+      composer.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor),
+      composer.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor),
+      composer.widthAnchor.constraint(lessThanOrEqualToConstant: LodyReadableContent.maximumWidth),
+      fillWidth,
       composer.bottomAnchor.constraint(equalTo: bottomAnchor),
       mentionPanel.topAnchor.constraint(equalTo: composer.topAnchor),
       mentionPanel.leadingAnchor.constraint(equalTo: composer.leadingAnchor, constant: 16),

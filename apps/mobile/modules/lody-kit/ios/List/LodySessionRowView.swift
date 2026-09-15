@@ -102,7 +102,10 @@ final class LodySessionRowView: UIView, UIContentView {
     let margin = layoutMarginsGuide
     minimumHeight = heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
     markCenter = ring.centerXAnchor.constraint(equalTo: leadingAnchor)
+    minimumHeight.isActive = false
+    minimumHeight.constant = 44
     NSLayoutConstraint.activate([
+      heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
       markCenter,
       ring.widthAnchor.constraint(equalToConstant: 14),
       ring.heightAnchor.constraint(equalToConstant: 14),

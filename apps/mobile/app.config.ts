@@ -8,7 +8,7 @@ const config: ExpoConfig = {
   version: '0.1.0',
   platforms: ['ios'],
   scheme: 'lody',
-  orientation: 'portrait',
+  orientation: 'default',
   userInterfaceStyle: 'automatic',
   icon: './assets/icon.png',
   ios: {
@@ -26,6 +26,7 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     ['expo-dev-client', { toolsButton: false }],
+    './plugins/withSceneLifecycle',
     './plugins/withMarkdownView',
     './plugins/withLocales',
     './plugins/withLodyIcons',

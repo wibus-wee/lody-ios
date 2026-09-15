@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { ScrollViewMarker } from 'react-native-screens/experimental';
 
 export const automaticScrollEdgeEffects = {
@@ -23,7 +23,7 @@ export function Screen({
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.content}
       >
-        {children}
+        <View style={styles.readable}>{children}</View>
       </ScrollView>
     </ScrollViewMarker>
   );
@@ -31,5 +31,6 @@ export function Screen({
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { padding: 16, gap: 12 },
+  content: { padding: 16, alignItems: 'center' },
+  readable: { width: '100%', maxWidth: 760, gap: 12 },
 });

@@ -48,7 +48,7 @@ pnpm verify:ui --app /absolute/path/to/Lody.app --language zh-Hans --output .art
 pnpm verify:ui --app /absolute/path/to/Lody.app --suite send-reliability --output .artifacts/send-reliability
 ```
 
-The current `ipad-chrome` case leases an iPad Air 11-inch (M2), separately from
+The current `ipad-chrome` case leases the pinned 13-inch iPad Pro, separately from
 phone batches. It exercises the production `PadHomeScreen`: independent native
 sidebar, selected session and outline restoration, project push/back with the
 navigating row held until return, top search,
@@ -66,6 +66,21 @@ content, row interactions, and the Inbox/Project business models, not device
 layout. The native `list` check exercises shared content at both densities;
 `home` verifies the iPhone grouped host. The older `ipad` script records the
 superseded panel-local sheet experiment and is not current business acceptance.
+
+The `ipados` case is standalone because the three CI batches use iPhone devices.
+It leases the pinned 13-inch iPad Pro and checks the real inbox, session, native
+navigation, and creation sheet on its full-size canvas:
+
+```sh
+pnpm verify:simulator --name 'iPadOS' --device ipad -- zsh -euc '
+  xcodebuild -workspace apps/mobile/ios/Lody.xcworkspace -scheme Lody \
+    -configuration Debug -sdk iphonesimulator \
+    -destination "id=$LODY_VERIFY_UDID" \
+    -derivedDataPath /tmp/lody-ipad-build build
+  pnpm verify:ui --app /tmp/lody-ipad-build/Build/Products/Debug-iphonesimulator/Lody.app \
+    --case ipados --output .artifacts/ipados
+'
+```
 
 For a verified build, wrap the build and checks so Xcode cannot select a personal
 Simulator. The wrapper exposes its device as `LODY_VERIFY_UDID`; `pnpm
@@ -96,7 +111,9 @@ device is treated as occupied.
 
 `--udid` remains available for CI or an explicitly owned Simulator. Supplying it
 bypasses leasing, rename and shutdown, so its caller owns the full lifecycle.
-Do not call `simctl create` directly for local verification.
+`verify:simulator --device ipad` selects the pinned iPad model; `--runtime` may
+select another installed CoreSimulator runtime by full identifier when validating
+a newer local Xcode. Do not call `simctl create` directly for local verification.
 
 Requires Python 3, AXe 1.8.0, Xcode 26.5 and the workspace dependencies.
 `--case layout` selects one case (still both appearances). `--language` picks the
@@ -140,6 +157,7 @@ visual smoothness. The probe contains fixture IDs and geometry only.
 | queued-message-behavior | QueuedMessageBehaviorScreen                           | Local Queue / Steer choice, exclusive selection, and restore to Queue                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | home                    | InboxScreen header + glass FAB + settings Sheet       | Workspace chip loads `user.image` (letter fallback); inbox header search, archived results, cancellation restore; view menu switches Projects / Activity / Chat and project sort; chat-only sessions sit in a trailing 对话 group; empty project shows `0`; project/session long-press context menus and session transcript peek; bottom-right glass create opens a 项目 / 对话 title segment and cancels back; long-press Settings opens Debug and returns; push remote settings and archive in settings sheet with close/return |
 | ipad                    | PadHomeScreen + native panel stack + session detail   | Floating responsive panel, panel-local New Session sheet with two detents and swipe dismissal, project push/back with its own native header, session detail behind the retained panel, collapse/restore, opaque centered Settings sheet, portrait/landscape rotation, and light/dark appearance                                                                                                                                                                                                                                   |
+| ipados                  | InboxScreen + SessionScreen + CreateSessionScreen     | Standalone 13-inch iPad run; centered readable lists/transcript/composers, native push/back continuity, and the system form-sheet host                                                                                                                                                                                                                                                                                                                                                                                            |
 | licenses                | Settings sheet + LicensesScreen + LicenseDetailScreen | App AGPL notice first, then the alphabetical bundled-library list with license ids and versions, full license text on push, back to the list and sheet close                                                                                                                                                                                                                                                                                                                                                                      |
 | onboarding              | OnboardingScreen (non-dismissable pageSheet)          | No close button, swipe-down resists, connect → waiting code → cancel error → retry, sheet closes itself on sign-in                                                                                                                                                                                                                                                                                                                                                                                                                |
 | community-notice        | Community notice Alert (Debug + first signed-in use)  | Title, unofficial-community copy, Star / Not Now actions; Not Now dismisses; Debug row shows the same alert again                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -273,7 +291,14 @@ The `live-activity` case uses the offline `debug` workspace and production activ
 
 The background case runs via `--case background`, dwelling on the Simulator Home screen for 40 seconds. Counts originate from real offscreen WebView callbacks; cloud events are substituted with local scripts without network or credential access. If the system denies sustained background tasks, this case only verifies retention/restoration and request-failure degradation, and cannot be used to claim that sustained background execution has passed. Prolonged physical-device network connectivity and power consumption require separate real-device testing.
 
-`home`, `licenses`, and `navigation` select the in-memory Auth/Catalog Providers with the Debug-only native `--ui-verify-home` launch argument, guarded by `--ui-verify` and the development bundle flag. They use the same Metro and bundle as Debug cases, without launching authentication or synchronization. A full worker run executes them first. New session creation verifies opening, switching 项目 / 对话 via the title segment, and cancelling; projects not bound to a machine do not read machine configuration or send real messages.
+`home`, `ipados`, `licenses`, and `navigation` select the in-memory Auth/Catalog
+Providers with the Debug-only native `--ui-verify-home` launch argument, guarded
+by `--ui-verify` and the development bundle flag. They use the same Metro and
+bundle as Debug cases, without launching authentication or synchronization. A
+full iPhone worker run executes the batched cases first; `ipados` runs separately
+on the iPad pool. New session creation verifies opening, switching 项目 / 对话 via
+the title segment, and cancelling; projects not bound to a machine do not read
+machine configuration or send real messages.
 
 `--case navigation` uses the same offline providers and real `lody:///workspace/sessions/id` URLs. It checks warm links, initial-URL handling after a JS restart, repeated links, links from a settings sheet, workspace switching, unknown URLs, native Back and edge swipes. It also relaunches the process three times per appearance with the offline flags, checking that the workspace button stays visible and stable and leaves room for Settings. Reloading JS preserves `--ui-verify`, unlike a process launch via `openurl`; cold deep-link launches are not covered. The Debug-only navigation probe verifies that a session has exactly one Home beneath it and that returning leaves Home as the only route. Screenshots and video capture the transitions. The live-activity case separately verifies that an unavailable fixture session leaves the current page in place.
 

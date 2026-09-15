@@ -68,7 +68,7 @@ def lody_extension(bundle_id, name:, suffix:, source_dir:, point_identifier:, di
       'CODE_SIGN_STYLE' => 'Automatic',
       'SWIFT_VERSION' => swift_version,
       'IPHONEOS_DEPLOYMENT_TARGET' => deployment,
-      'TARGETED_DEVICE_FAMILY' => '1',
+      'TARGETED_DEVICE_FAMILY' => owner['TARGETED_DEVICE_FAMILY'] || '1,2',
       'SKIP_INSTALL' => 'YES',
       'GENERATE_INFOPLIST_FILE' => 'NO',
       'MARKETING_VERSION' => version || '0.1.0',
