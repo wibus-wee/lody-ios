@@ -1,0 +1,30 @@
+(lldb) process attach --pid 90184
+Process 90184 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+       frame #0: 0x0000000102c34b70 libsystem_kernel.dylib`mach_msg2_trap + 8
+libsystem_kernel.dylib`mach_msg2_trap:
+->  0x102c34b70 <+8>: ret    
+
+libsystem_kernel.dylib`macx_swapon:
+    0x102c34b74 <+0>: mov    x16, #-0x30               ; =-48 
+    0x102c34b78 <+4>: svc    #0x80
+    0x102c34b7c <+8>: ret    
+Target 0: (Lody) stopped.
+Executable binary set to "/Users/wibus/Library/Developer/CoreSimulator/Devices/F7C10D3D-A453-4202-A8E5-61E82CE49B5E/data/Containers/Bundle/Application/0FBFB52D-1123-4EAE-BEAF-41D42478B7EA/Lody.app/Lody".
+Architecture set to: arm64-apple-ios-simulator.
+(lldb) expr -l objc++ -O -- [(UINavigationController *)[(UIViewController *)0x11c6f1400 navigationController] topViewController]
+<RNSScreen: 0x11c6f1400>
+
+(lldb) expr -l objc++ -O -- [(UIViewController *)0x11c6f1400 contentScrollViewForEdge:1]
+<_TtC7LodyKitP33_5BB34C798EBECBD4E070EA0E0E6DBEF118ChatCollectionView: 0x105245c00; baseClass = UICollectionView; frame = (0 0; 402 874); clipsToBounds = YES; gestureRecognizers = <NSArray: 0x13dcd8120>; backgroundColor = UIExtendedGrayColorSpace 0 0; layer = <CALayer: 0x10e24fdb0>; contentOffset: {0, 24554}; contentSize: {402, 25322}; adjustedContentInset: {116, 0, 106, 0} topEdge=<style=soft backgroundCapture=sampled> bottomEdge=<style=soft backgroundCapture=sampled>; layout: <UICollectionViewFlowLayout: 0x130591400>; dataSource: <_TtGC5UIKit34UICollectionViewDiffableDataSourceSSSS_: 0x10e053800>>
+
+(lldb) expr -l objc++ -O -- [(UIViewController *)0x11c6f1400 contentScrollViewForEdge:4]
+<_TtC7LodyKitP33_5BB34C798EBECBD4E070EA0E0E6DBEF118ChatCollectionView: 0x105245c00; baseClass = UICollectionView; frame = (0 0; 402 874); clipsToBounds = YES; gestureRecognizers = <NSArray: 0x13dcd8120>; backgroundColor = UIExtendedGrayColorSpace 0 0; layer = <CALayer: 0x10e24fdb0>; contentOffset: {0, 24554}; contentSize: {402, 25322}; adjustedContentInset: {116, 0, 106, 0} topEdge=<style=soft backgroundCapture=sampled> bottomEdge=<style=soft backgroundCapture=sampled>; layout: <UICollectionViewFlowLayout: 0x130591400>; dataSource: <_TtGC5UIKit34UICollectionViewDiffableDataSourceSSSS_: 0x10e053800>>
+
+(lldb) expr -l objc++ -O -- [[(UIViewController *)0x11c6f1400 navigationItem] titleView]
+<UIButton: 0x10e106700; frame = (0 0; 87.3333 44); opaque = NO; gestureRecognizers = <NSArray: 0x13da585c0>; layer = <CALayer: 0x10e22fed0>> configuration=<UIButtonConfiguration: 0x13dfb5540> baseStyle=plain macStyle=automatic buttonSize=medium cornerStyle=dynamic baseForegroundColor=<UIDynamicCatalogSystemColor: 0x1050ff4c0; name = labelColor> title=<0x13dcd8660>:'原生聊天预览' hasTitleTextAttributesTransformer subTitle=<0x13dcd96a0>:'￼ lody-ios · ￼ Studio' hasSubtitleTextAttributesTransformer contentInsets={0, 8, 0, 0} imagePlacement=leading imagePadding=0 titlePadding=1 titleAlignment=leading automaticallyUpdateForSelection background=<UIBackgroundConfiguration: 0x13de29960; Base Style = Custom; cornerRadius = 17>
+
+(lldb) expr -l objc++ -O -- [[(UIViewController *)0x11c6f1400 navigationItem] titleView].accessibilityIdentifier
+                                                                              ˄
+                                                                              ╰─ error: no known method '-titleView'; cast the message send to the method's return type
+note: Ran expression as 'Objective C++'.

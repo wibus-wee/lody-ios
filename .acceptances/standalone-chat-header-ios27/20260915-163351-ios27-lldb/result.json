@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "id": "chat-header-scroll-edge",
+      "category": "Chat navigation",
+      "name": "Chat session header follows the native scroll edge on iOS 27",
+      "surface": "mobile",
+      "status": "pass",
+      "observation": "At the true top the navigation area is clear. During a real upward swipe, UIKit introduces the blur and fade as transcript content passes beneath the bar; the two-line title, navigation controls, and composer remain stable. LLDB confirms that the active RNSScreen owns the title button and registers the same ChatCollectionView for both top and bottom edges.",
+      "evidence": [
+        "assets/true-top.png",
+        "assets/scrolled.png",
+        "assets/scroll-transition.mp4",
+        "assets/diagnosis.md",
+        "assets/lldb-runtime.txt"
+      ]
+    }
+  ],
+  "createdAt": "2026-09-15T16:33:51+08:00",
+  "entry": "iOS 27 Simulator · offline native Chat Preview · real swipe and LLDB",
+  "plan": [
+    {
+      "id": "chat-header-scroll-edge",
+      "title": "Chat session header follows the native scroll edge on iOS 27",
+      "category": "Chat navigation",
+      "verifier": "agent",
+      "method": "Launch the production NativeChat preview on an iOS 27 Simulator, move the transcript to its true top edge, perform a real upward swipe, inspect full-resolution start/middle/end frames, and inspect UIKit ownership in LLDB.",
+      "expected": "The bar is clear at the true top, native blur/fade engages smoothly while content scrolls underneath, and the two-line title plus navigation actions stay visible.",
+      "requiredEvidence": [
+        "screenshot",
+        "video",
+        "text"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0,
+    "verdict": "pass",
+    "conclusion": "The iOS 27 chat navigation header behaves correctly after replacing the explicit scroll-edge style with UIKit's automatic policy. TitleView is not the missing detection path: UIKit observes the registered ChatCollectionView, and the visual transition is present and stable during a real scroll gesture."
+  },
+  "surfaces": [
+    "mobile"
+  ],
+  "title": "iOS 27 chat header scroll-edge investigation"
+}
